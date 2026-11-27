@@ -489,7 +489,7 @@ textarea:focus {
 
 <script>
 const WEBHOOK_URL =
-  "https://hook.eu2.make.com/17kh9jkjgob256jb2g5325n9cenq7v3i";
+  "https://hook.eu2.make.com/i8doza5biurzxp77jctlfvrublz85zf8";
 
 const form = document.getElementById("myForm");
 const button = document.getElementById("submitButton");
