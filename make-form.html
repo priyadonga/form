@@ -3,18 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact Us</title>
+<title>Client Document Request</title>
 
 <style>
- @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {
   --primary: #e05b43;
   --primary-dark: #c94b36;
   --text: #242424;
-  --muted: #777777;
+  --muted: #777;
   --border: #e8e8e8;
-  --bg: #f8f8f8;
 }
 
 * {
@@ -37,18 +36,18 @@ body {
   width: 100%;
   max-width: 1050px;
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-columns: .9fr 1.1fr;
   background: #fff;
   border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
-  animation: appear 0.7s ease both;
+  box-shadow: 0 20px 60px rgba(0,0,0,.08);
+  animation: appear .7s ease both;
 }
 
 .contact-info {
   padding: 55px 42px;
   color: #fff;
-  background: linear-gradient(145deg, #e97860, #d34d37);
+  background: linear-gradient(145deg,#e97860,#d34d37);
   position: relative;
   overflow: hidden;
 }
@@ -58,7 +57,7 @@ body {
   content: "";
   position: absolute;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255,255,255,.08);
 }
 
 .contact-info::before {
@@ -97,7 +96,7 @@ body {
 
 .contact-info h1 {
   margin: 25px 0 18px;
-  font: 800 clamp(34px, 4vw, 48px)/1.15 'Manrope', sans-serif;
+  font: 800 clamp(34px,4vw,48px)/1.15 'Manrope',sans-serif;
   letter-spacing: -1.8px;
   position: relative;
   z-index: 1;
@@ -106,7 +105,7 @@ body {
 .contact-info > p {
   margin: 0;
   max-width: 330px;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255,255,255,.85);
   font-size: 15px;
   line-height: 1.8;
   position: relative;
@@ -133,8 +132,8 @@ body {
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  background: rgba(255, 255, 255, 0.13);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255,255,255,.13);
+  border: 1px solid rgba(255,255,255,.15);
   border-radius: 14px;
   font-size: 20px;
 }
@@ -146,7 +145,7 @@ body {
 }
 
 .info-item span {
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255,255,255,.85);
   font-size: 13px;
   overflow-wrap: anywhere;
 }
@@ -161,8 +160,8 @@ body {
 
 .form-heading h2 {
   margin: 0 0 9px;
-  font: 800 27px 'Manrope', sans-serif;
-  letter-spacing: -0.8px;
+  font: 800 27px 'Manrope',sans-serif;
+  letter-spacing: -.8px;
   color: #242424;
 }
 
@@ -184,7 +183,7 @@ body {
 }
 
 .field.full {
-  grid-column: 1 / -1;
+  grid-column: 1/-1;
 }
 
 label {
@@ -214,19 +213,21 @@ label {
 }
 
 input,
-textarea {
+textarea,
+select {
   width: 100%;
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 14px 15px;
-  font: 400 14px 'DM Sans', sans-serif;
+  font: 400 14px 'DM Sans',sans-serif;
   color: var(--text);
   background: #fff;
   outline: none;
-  transition: border 0.2s, box-shadow 0.2s, background 0.2s;
+  transition: border .2s,box-shadow .2s,background .2s;
 }
 
-.input-wrap input {
+.input-wrap input,
+.input-wrap select {
   padding-left: 45px;
 }
 
@@ -235,16 +236,27 @@ textarea::placeholder {
   color: #a5a5a5;
 }
 
+select:invalid {
+  color: #a5a5a5;
+}
+
 input:hover,
-textarea:hover {
+textarea:hover,
+select:hover {
   border-color: #d5d5d5;
 }
 
 input:focus,
-textarea:focus {
+textarea:focus,
+select:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(224, 91, 67, 0.10);
+  box-shadow: 0 0 0 3px rgba(224,91,67,.10);
   background: #fff;
+}
+
+select {
+  appearance: none;
+  min-height: 48px;
 }
 
 textarea {
@@ -262,7 +274,7 @@ textarea {
 
 .error-border {
   border-color: #dc2626 !important;
-  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.08) !important;
+  box-shadow: 0 0 0 3px rgba(220,38,38,.08) !important;
 }
 
 .submit-button {
@@ -271,22 +283,22 @@ textarea {
   margin-top: 25px;
   border: 0;
   border-radius: 10px;
-  background: linear-gradient(100deg, var(--primary), #ed8068);
+  background: linear-gradient(100deg,var(--primary),#ed8068);
   color: #fff;
-  font: 700 15px 'DM Sans', sans-serif;
+  font: 700 15px 'DM Sans',sans-serif;
   cursor: pointer;
-  box-shadow: 0 8px 20px rgba(224, 91, 67, 0.20);
-  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+  box-shadow: 0 8px 20px rgba(224,91,67,.20);
+  transition: transform .2s,box-shadow .2s,background .2s;
 }
 
 .submit-button:hover:not(:disabled) {
   transform: translateY(-2px);
-  background: linear-gradient(100deg, var(--primary-dark), #e06b54);
-  box-shadow: 0 12px 25px rgba(224, 91, 67, 0.27);
+  background: linear-gradient(100deg,var(--primary-dark),#e06b54);
+  box-shadow: 0 12px 25px rgba(224,91,67,.27);
 }
 
 .submit-button:disabled {
-  opacity: 0.65;
+  opacity: .65;
   cursor: not-allowed;
 }
 
@@ -324,14 +336,13 @@ textarea {
     opacity: 0;
     transform: translateY(16px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-@media (max-width: 760px) {
+@media(max-width:760px) {
   body {
     padding: 20px 14px;
     align-items: flex-start;
@@ -370,7 +381,7 @@ textarea {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media(prefers-reduced-motion:reduce) {
   *,
   *::before,
   *::after {
@@ -379,7 +390,6 @@ textarea {
   }
 }
 </style>
-  
 </head>
 
 <body>
@@ -387,97 +397,166 @@ textarea {
 <main class="contact-wrapper">
 
   <section class="contact-info">
-    <div class="eyebrow">Get in touch</div>
+    <div class="eyebrow">Document Automation</div>
 
-    <h1>Let's start a conversation.</h1>
+    <h1>Create your invoice or quotation.</h1>
 
     <p>
-      Have a question or a project in mind?
-      Send us a message and we'll get back to you soon.
+      Submit your client and service details.
+      We'll prepare a professional document automatically.
     </p>
 
     <div class="info-list">
+
       <div class="info-item">
         <div class="info-icon">✉</div>
         <div>
-          <strong>Email us</strong>
-          <span>Send us your enquiry anytime</span>
+          <strong>Document Types</strong>
+          <span>Invoice or quotation</span>
         </div>
       </div>
 
       <div class="info-item">
         <div class="info-icon">↗</div>
         <div>
-          <strong>Quick response</strong>
-          <span>We'll review your message</span>
+          <strong>Automated PDF</strong>
+          <span>Your document will be generated automatically</span>
         </div>
       </div>
 
       <div class="info-item">
         <div class="info-icon">✓</div>
         <div>
-          <strong>Simple and secure</strong>
-          <span>Your details help us assist you</span>
+          <strong>Email Delivery</strong>
+          <span>PDF delivery to your email address</span>
         </div>
       </div>
+
     </div>
   </section>
 
   <section class="form-panel">
+
     <div class="form-heading">
-      <h2>Contact us</h2>
-      <p>Fill in the details below to send us a message.</p>
+      <h2>Client Document Request</h2>
+      <p>Enter the details below to generate your document.</p>
     </div>
 
     <form id="myForm">
+
       <div class="form-grid">
 
         <div class="field">
-          <label for="name">Full name <span class="required">*</span></label>
+          <label for="name">Client Name <span class="required">*</span></label>
           <div class="input-wrap">
             <span class="field-icon">♙</span>
             <input type="text" id="name" name="name"
-              placeholder="Your name" autocomplete="name" required>
+              placeholder="Client name" autocomplete="name" required>
           </div>
-          <div class="error-message" id="nameError">Please enter your name.</div>
+          <div class="error-message" id="nameError">Please enter the client name.</div>
         </div>
 
         <div class="field">
-          <label for="email">Email address <span class="required">*</span></label>
+          <label for="email">Email Address <span class="required">*</span></label>
           <div class="input-wrap">
             <span class="field-icon">✉</span>
             <input type="email" id="email" name="email"
-              placeholder="you@example.com" autocomplete="email" required>
+              placeholder="client@example.com" autocomplete="email" required>
           </div>
           <div class="error-message" id="emailError">Enter a valid email address.</div>
         </div>
 
-        <div class="field full">
-          <label for="phone">Phone number <span class="required">*</span></label>
+        <div class="field">
+          <label for="phone">Phone Number <span class="required">*</span></label>
           <div class="input-wrap">
             <span class="field-icon">☎</span>
             <input type="tel" id="phone" name="phone"
-              placeholder="Your phone number" autocomplete="tel" required>
+              placeholder="Phone number" autocomplete="tel" required>
           </div>
-          <div class="error-message" id="phoneError">Please enter your phone number.</div>
+          <div class="error-message" id="phoneError">Please enter a phone number.</div>
+        </div>
+
+        <div class="field">
+          <label for="company">Company Name</label>
+          <div class="input-wrap">
+            <span class="field-icon">▣</span>
+            <input type="text" id="company" name="company"
+              placeholder="Company name (optional)">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="document_type">Document Type <span class="required">*</span></label>
+          <div class="input-wrap">
+            <span class="field-icon">▤</span>
+            <select id="document_type" name="document_type" required>
+              <option value="" disabled selected>Select document type</option>
+              <option value="Invoice">Invoice</option>
+              <option value="Quotation">Quotation</option>
+            </select>
+          </div>
+          <div class="error-message" id="document_typeError">Please select a document type.</div>
+        </div>
+
+        <div class="field">
+          <label for="service">Service Name <span class="required">*</span></label>
+          <div class="input-wrap">
+            <span class="field-icon">⚙</span>
+            <select id="service" name="service" required>
+              <option value="" disabled selected>Select service</option>
+              <option value="Website Design">Website Design</option>
+              <option value="Web Development">Web Development</option>
+              <option value="AI Automation">AI Automation</option>
+              <option value="CRM Integration">CRM Integration</option>
+              <option value="Digital Marketing">Digital Marketing</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="error-message" id="serviceError">Please select a service.</div>
         </div>
 
         <div class="field full">
-          <label for="message">Your message <span class="required">*</span></label>
-          <textarea id="message" name="message"
-            placeholder="Tell us a little about your enquiry..." required></textarea>
-          <div class="error-message" id="messageError">Please enter your message.</div>
+          <label for="description">Service Description <span class="required">*</span></label>
+          <textarea id="description" name="description"
+            placeholder="Describe the service or work..." required></textarea>
+          <div class="error-message" id="descriptionError">Please enter a service description.</div>
+        </div>
+
+        <div class="field">
+          <label for="amount">Amount (₹) <span class="required">*</span></label>
+          <div class="input-wrap">
+            <span class="field-icon">₹</span>
+            <input type="number" id="amount" name="amount"
+              placeholder="15000" min="0" step="0.01" required>
+          </div>
+          <div class="error-message" id="amountError">Please enter a valid amount.</div>
+        </div>
+
+        <div class="field">
+          <label for="due_date">Due Date</label>
+          <div class="input-wrap">
+            <span class="field-icon">▦</span>
+            <input type="date" id="due_date" name="due_date">
+          </div>
+        </div>
+
+        <div class="field full">
+          <label for="notes">Additional Notes</label>
+          <textarea id="notes" name="notes"
+            placeholder="Payment terms, extra details or notes (optional)"
+            style="min-height:100px"></textarea>
         </div>
 
       </div>
 
       <button class="submit-button" type="submit" id="submitButton">
-        Send Message &nbsp; →
+        Generate Document &nbsp; →
       </button>
+
     </form>
 
     <div class="status success-message" id="successMessage" role="status" aria-live="polite">
-      ✓ Your form was submitted successfully!
+      ✓ Your document request was submitted successfully!
     </div>
 
     <div class="status error-status" id="errorMessage" role="alert">
@@ -485,8 +564,9 @@ textarea {
     </div>
 
     <p class="privacy-note">
-      By submitting this form, you agree to be contacted about your enquiry.
+      By submitting this form, you agree to receive your invoice or quotation by email.
     </p>
+
   </section>
 
 </main>
@@ -504,7 +584,10 @@ const fields = [
   ["name", "nameError"],
   ["email", "emailError"],
   ["phone", "phoneError"],
-  ["message", "messageError"]
+  ["document_type", "document_typeError"],
+  ["service", "serviceError"],
+  ["description", "descriptionError"],
+  ["amount", "amountError"]
 ];
 
 function clearErrors() {
@@ -512,7 +595,7 @@ function clearErrors() {
     el.style.display = "none";
   });
 
-  document.querySelectorAll("#myForm input, #myForm textarea")
+  document.querySelectorAll("#myForm input, #myForm textarea, #myForm select")
     .forEach(el => el.classList.remove("error-border"));
 }
 
@@ -538,7 +621,7 @@ form.addEventListener("submit", async function(event) {
   if (!valid) return;
 
   button.disabled = true;
-  button.textContent = "Sending your message...";
+  button.textContent = "Sending your request...";
 
   try {
     const formData = new URLSearchParams(new FormData(form));
@@ -571,11 +654,11 @@ form.addEventListener("submit", async function(event) {
 
   } finally {
     button.disabled = false;
-    button.textContent = "Send Message →";
+    button.textContent = "Generate Document →";
   }
 });
 
-document.querySelectorAll("#myForm input, #myForm textarea")
+document.querySelectorAll("#myForm input, #myForm textarea, #myForm select")
   .forEach(field => {
     field.addEventListener("input", function() {
       this.classList.remove("error-border");
