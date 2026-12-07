@@ -1,1 +1,205 @@
+<style>
+.birthday-section {
+  font-family: Arial, sans-serif;
+  background: #f4f7ff;
+  padding: 65px 20px;
+}
+.birthday-container {
+  max-width: 650px;
+  margin: auto;
+  background: #fff;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 12px 45px rgba(35,65,130,.09);
+}
+.birthday-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+.birthday-icon {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+.birthday-header h2 {
+  color: #3157c8;
+  font-size: 30px;
+  margin: 0 0 10px;
+}
+.birthday-header p {
+  color: #718096;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.birthday-form {
+  display: grid;
+  gap: 20px;
+}
+.birthday-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.birthday-field label {
+  color: #253451;
+  font-size: 14px;
+  font-weight: 600;
+}
+.birthday-field input,
+.birthday-field select {
+  width: 100%;
+  box-sizing: border-box;
+  height: 50px;
+  padding: 0 15px;
+  border: 1px solid #dce3f0;
+  border-radius: 9px;
+  font-size: 14px;
+  color: #27344d;
+  background: #fff;
+  outline: none;
+  transition: .2s;
+}
+.birthday-field input:focus,
+.birthday-field select:focus {
+  border-color: #3157c8;
+  box-shadow: 0 0 0 3px rgba(49,87,200,.1);
+}
+.birthday-submit {
+  height: 52px;
+  background: #3157c8;
+  color: #fff;
+  border: 0;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+.birthday-submit:hover {
+  background: #2445a8;
+  transform: translateY(-2px);
+}
+.birthday-note {
+  background: #f0f4ff;
+  padding: 14px;
+  border-radius: 9px;
+  color: #52658c;
+  font-size: 12px;
+  line-height: 1.6;
+}
+#birthdayMessage {
+  font-size: 14px;
+  text-align: center;
+}
+@media(max-width:600px) {
+  .birthday-section {padding: 30px 12px;}
+  .birthday-container {padding: 25px 18px;}
+  .birthday-header h2 {font-size: 25px;}
+}
+</style>
+
+<section class="birthday-section">
+  <div class="birthday-container">
+
+    <div class="birthday-header">
+      <div class="birthday-icon">🎂</div>
+      <h2>Birthday Reminder</h2>
+      <p>Never miss a special day! Add your details
+      and we'll help you remember every birthday.</p>
+    </div>
+
+    <form class="birthday-form" id="birthdayForm">
+
+      <div class="birthday-field">
+        <label for="bname">Full Name *</label>
+        <input type="text" id="bname"
+          name="Name" placeholder="Enter your full name"
+          required>
+      </div>
+
+      <div class="birthday-field">
+        <label for="bemail">Email Address *</label>
+        <input type="email" id="bemail"
+          name="Email" placeholder="Enter your email"
+          required>
+      </div>
+
+      <div class="birthday-field">
+        <label for="bbirthday">Birthday *</label>
+        <input type="date" id="bbirthday"
+          name="Birthday" required>
+      </div>
+
+      <div class="birthday-field">
+        <label for="bstatus">Status *</label>
+        <select id="bstatus" name="Status" required>
+          <option value="Active" selected>Active</option>
+          <option value="Inactive">Inactive</option>
+        </select>
+      </div>
+
+      <input type="hidden" id="birthdayCheck"
+        name="Birthday_Check">
+
+      <input type="hidden" name="Last_Sent_Year" value="">
+
+      <div class="birthday-note">
+        🎉 Your birthday details will be stored securely.
+        Birthday checking and yearly reminder tracking
+        are handled automatically.
+      </div>
+
+      <button type="submit" class="birthday-submit">
+        Add Birthday 🎂
+      </button>
+
+      <div id="birthdayMessage"></div>
+
+    </form>
+  </div>
+</section>
+
+<script>
+const birthdayForm = document.getElementById("birthdayForm");
+
+birthdayForm.addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const birthday = document.getElementById("bbirthday").value;
+
+  if (!birthday) return;
+
+  // Birthday_Check format: MM-DD
+  const parts = birthday.split("-");
+  document.getElementById("birthdayCheck").value =
+    parts[1] + "-" + parts[2];
+
+  const formData = new FormData(birthdayForm);
+  const message = document.getElementById("birthdayMessage");
+  const button = birthdayForm.querySelector("button");
+
+  button.disabled = true;
+  button.textContent = "Submitting...";
+
+  try {
+    const response = await fetch("https://hook.eu2.make.com/8jgh66uewrs31lqabmbqhi3cygvv6s22", {
+      method: "POST",
+      body: formData
+    });
+
+    if (!response.ok) throw new Error("Submission failed");
+
+    message.style.color = "#16834b";
+    message.textContent = "Birthday added successfully! 🎉";
+    birthdayForm.reset();
+
+  } catch (error) {
+    message.style.color = "#dc3545";
+    message.textContent =
+      "Something went wrong. Please try again.";
+  }
+
+  button.disabled = false;
+  button.textContent = "Add Birthday 🎂";
+});
+</script>
 
