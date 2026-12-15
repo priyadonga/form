@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client Inquiry | Let's Work Together</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f6fa;
+  color: #172033;
+}
+
+.form-section {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+}
+
+.form-container {
+  width: 100%;
+  max-width: 720px;
+  padding: 48px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.06);
+}
+
+.form-header {
+  margin-bottom: 35px;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: #526ee8;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+h1 {
+  font-size: 36px;
+  line-height: 1.2;
+  margin-bottom: 12px;
+  color: #172033;
+}
+
+.form-header p {
+  color: #747d8c;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.form-group {
+  margin-bottom: 22px;
+  width: 100%;
+}
+
+.form-row {
+  display: flex;
+  gap: 18px;
+}
+
+.form-row .form-group {
+  flex: 1;
+  min-width: 0;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 9px;
+  color: #263248;
+}
+
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #dce1ea;
+  border-radius: 7px;
+  background: #fff;
+  color: #172033;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: 0.25s;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #a0a8b5;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #526ee8;
+  box-shadow: 0 0 0 3px rgba(82,110,232,0.10);
+}
+
+select {
+  cursor: pointer;
+}
+
+textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 16px 20px;
+  border: none;
+  border-radius: 7px;
+  background: #526ee8;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.submit-btn:hover {
+  background: #3854cf;
+  transform: translateY(-1px);
+}
+
+.submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.submit-btn span {
+  margin-left: 8px;
+}
+
+.form-message {
+  display: none;
+  margin-top: 20px;
+  padding: 14px;
+  border-radius: 7px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.form-message.success {
+  display: block;
+  background: #e9f8ef;
+  color: #16834a;
+}
+
+.form-message.error {
+  display: block;
+  background: #fff0f0;
+  color: #c62828;
+}
+
+@media(max-width: 600px) {
+  .form-container {
+    padding: 30px 20px;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  h1 {
+    font-size: 29px;
+  }
+
+  .form-section {
+    padding: 25px 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<section class="form-section">
+
+  <div class="form-container">
+
+    <div class="form-header">
+      <span class="eyebrow">LET'S WORK TOGETHER</span>
+
+      <h1>Start Your Project</h1>
+
+      <p>
+        Have a project in mind? Share your details
+        and let's create something amazing together.
+      </p>
+    </div>
+
+    <form id="inquiryForm">
+
+      <div class="form-group">
+        <label for="name">Full Name *</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          placeholder="Enter your full name"
+          autocomplete="name"
+          required
+        >
+      </div>
+
+      <div class="form-row">
+
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="your@email.com"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            placeholder="+91 9876543210"
+            autocomplete="tel"
+          >
+        </div>
+
+      </div>
+
+      <div class="form-group">
+        <label for="platform">Select Platform *</label>
+
+        <select id="platform" name="platform" required>
+          <option value="">Choose your platform</option>
+          <option value="Webflow">Webflow</option>
+          <option value="WordPress">WordPress</option>
+          <option value="Shopify">Shopify</option>
+          <option value="Wix">Wix</option>
+          <option value="Framer">Framer</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Project Details *</label>
+
+        <textarea
+          id="message"
+          name="message"
+          placeholder="Tell us about your project..."
+          required
+        ></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">
+        Submit Inquiry <span>→</span>
+      </button>
+
+      <div
+        id="formMessage"
+        class="form-message"
+        role="status"
+        aria-live="polite"
+      ></div>
+
+    </form>
+
+  </div>
+
+</section>
+
+<script>
+
+// =====================================
+// MAKE.COM WEBHOOK CONFIGURATION
+// =====================================
+
+const MAKE_WEBHOOK_URL = "YOUR_MAKE_WEBHOOK_URL";
+
+
+// =====================================
+// FORM SUBMISSION
+// =====================================
+
+const form = document.getElementById("inquiryForm");
+
+const submitBtn = document.getElementById("submitBtn");
+
+const formMessage = document.getElementById("formMessage");
+
+
+form.addEventListener("submit", async function(e) {
+
+  e.preventDefault();
+
+  formMessage.className = "form-message";
+  formMessage.textContent = "";
+
+  if (
+    !MAKE_WEBHOOK_URL ||
+    MAKE_WEBHOOK_URL === "YOUR_MAKE_WEBHOOK_URL"
+  ) {
+    formMessage.textContent =
+      "Please configure your Make.com webhook URL first.";
+
+    formMessage.classList.add("error");
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Submitting...";
+
+  const formData = new FormData(form);
+
+  const data = new URLSearchParams();
+
+  for (const [key, value] of formData.entries()) {
+    data.append(key, value);
+  }
+
+  try {
+
+    const response = await fetch(MAKE_WEBHOOK_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      body: data.toString()
+    });
+
+    if (!response.ok) {
+      throw new Error("Submission failed");
+    }
+
+    formMessage.textContent =
+      "Thank you! Your inquiry has been submitted successfully.";
+
+    formMessage.classList.add("success");
+
+    form.reset();
+
+  } catch (error) {
+
+    formMessage.textContent =
+      "Unable to submit your inquiry. Please try again.";
+
+    formMessage.classList.add("error");
+
+  } finally {
+
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = 'Submit Inquiry <span>→</span>';
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
