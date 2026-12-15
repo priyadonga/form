@@ -525,6 +525,13 @@ const localToday =
 
 dateInput.min = localToday;
 
+// Display date as DD-MM-YYYY
+dateInput.addEventListener("change", function () {
+  if (this.value) {
+    const parts = this.value.split("-");
+    console.log(parts[2] + "-" + parts[1] + "-" + parts[0]);
+  }
+});
 
 // BOOKING FORM SUBMISSION
 
