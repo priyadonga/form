@@ -329,7 +329,6 @@ footer {
 
 <div class="hero" id="home">
   <div class="hero-content">
-
     <h1>
       Travel Smart.<br>
       Travel With MT GROUPS.
@@ -343,7 +342,6 @@ footer {
     <a href="#booking" class="btn">
       Book Your Ticket →
     </a>
-
   </div>
 </div>
 
@@ -357,51 +355,28 @@ footer {
 
     <div class="fields">
 
-      <input
-        type="text"
-        name="name"
-        placeholder="Passenger Name"
-        required
-      >
+      <input type="text" name="name"
+        placeholder="Passenger Name" required>
 
-      <input
-        type="email"
-        name="email"
-        placeholder="Email Address"
-        required
-      >
+      <input type="email" name="email"
+        placeholder="Email Address" required>
 
-      <input
-        type="tel"
-        name="phone"
+      <input type="tel" name="phone"
         placeholder="Mobile Number"
         pattern="[0-9]{10}"
         maxlength="10"
         minlength="10"
         title="Enter a 10-digit mobile number"
-        required
-      >
+        required>
 
-      <input
-        type="text"
-        name="from"
-        placeholder="From City"
-        required
-      >
+      <input type="text" name="from"
+        placeholder="From City" required>
 
-      <input
-        type="text"
-        name="to"
-        placeholder="To City"
-        required
-      >
+      <input type="text" name="to"
+        placeholder="To City" required>
 
-      <input
-        type="date"
-        name="date"
-        id="travelDate"
-        required
-      >
+      <input type="date" name="date"
+        id="travelDate" required>
 
       <select name="seats" required>
         <option value="">Select Seats</option>
@@ -411,20 +386,15 @@ footer {
         <option value="4">4 Seats</option>
       </select>
 
-      <button
-        class="btn booking-submit"
-        type="submit"
-        id="submitBtn"
-      >
+      <button class="btn booking-submit"
+        type="submit" id="submitBtn">
         Book My Ticket →
       </button>
 
     </div>
-
   </form>
 
   <p id="message" role="status" aria-live="polite"></p>
-
 </div>
 
 <!-- POPULAR ROUTES -->
@@ -457,7 +427,6 @@ footer {
     </div>
 
   </div>
-
 </section>
 
 <!-- SERVICES -->
@@ -490,7 +459,6 @@ footer {
     </div>
 
   </div>
-
 </section>
 
 <!-- ABOUT -->
@@ -498,7 +466,6 @@ footer {
 <section id="about">
 
   <div class="about-content">
-
     <h2>Why Choose MT GROUPS?</h2>
 
     <p>
@@ -506,7 +473,6 @@ footer {
       convenient and memorable. MT GROUPS is committed
       to providing a better travel experience for passengers.
     </p>
-
   </div>
 
 </section>
@@ -534,17 +500,22 @@ footer {
   <p>© 2026 MT GROUPS. All Rights Reserved.</p>
 </footer>
 
-<!-- MAKE.COM WEBHOOK INTEGRATION -->
+<!-- BOOKING AUTOMATION -->
 
 <script>
 
-// PASTE YOUR MAKE.COM WEBHOOK URL HERE
+// ====================================
+// MAKE.COM WEBHOOK URL
+// ADD YOUR URL ONLY HERE
+// ====================================
 
-const MAKE_WEBHOOK_URL = "PASTE_YOUR_MAKE_WEBHOOK_URL_HERE";
+const MAKE_WEBHOOK_URL = "https://hook.eu2.make.com/qqcwopg1olwf5v7n8cxcb0ie6fnmmitd";
 
-// Set minimum travel date to today
+
+// MINIMUM TRAVEL DATE = TODAY
 
 const dateInput = document.getElementById("travelDate");
+
 const today = new Date();
 
 const localToday =
@@ -557,63 +528,67 @@ dateInput.min = localToday;
 
 // BOOKING FORM SUBMISSION
 
-document
-  .getElementById("bookingForm")
-  .addEventListener("submit", async function(e) {
+document.getElementById("bookingForm").addEventListener("submit", async function(e) {
 
-    e.preventDefault();
+  e.preventDefault();
 
-    const form = this;
-    const message = document.getElementById("message");
-    const button = document.getElementById("submitBtn");
+  const form = this;
+  const message = document.getElementById("message");
+  const button = document.getElementById("submitBtn");
 
-    if (
-      MAKE_WEBHOOK_URL ===
-      "PASTE_YOUR_MAKE_WEBHOOK_URL_HERE"
-    ) {
-      message.style.color = "red";
-      message.textContent =
-        "Booking system is not connected yet. Please try again later.";
-      return;
-    }
+  // CHECK WEBHOOK URL
 
-    const formData = new FormData(form);
+  if (!MAKE_WEBHOOK_URL || MAKE_WEBHOOK_URL.trim() === "") {
+    message.style.color = "red";
+    message.textContent = "Booking system is not connected.";
+    return;
+  }
 
-    const bookingData = Object.fromEntries(formData.entries());
+  // GET FORM DATA
 
-    button.disabled = true;
-    button.textContent = "Submitting...";
-    message.style.color = "#087fbd";
-    message.textContent = "Please wait, submitting your booking...";
+  const formData = new FormData(form);
+  const bookingData = new URLSearchParams(formData);
 
-    try {
+  // LOADING STATE
 
-      await fetch(MAKE_WEBHOOK_URL, {
-        method: "POST",
-        body: new URLSearchParams(bookingData),
-        mode: "no-cors"
-      });
+  button.disabled = true;
+  button.textContent = "Submitting...";
 
-      message.style.color = "green";
-      message.textContent =
-        "Your booking request has been submitted. Our team will contact you shortly.";
+  message.style.color = "#087fbd";
+  message.textContent = "Please wait, submitting your booking...";
 
-      form.reset();
+  try {
 
-    } catch (error) {
+    // SEND DATA TO MAKE.COM
 
-      message.style.color = "red";
-      message.textContent =
-        "Something went wrong. Please try again.";
+    await fetch(MAKE_WEBHOOK_URL, {
+      method: "POST",
+      body: bookingData,
+      mode: "no-cors"
+    });
 
-    } finally {
+    // SUCCESS MESSAGE
 
-      button.disabled = false;
-      button.textContent = "Book My Ticket →";
+    message.style.color = "green";
+    message.textContent =
+      "Your booking request has been submitted. Our team will contact you shortly.";
 
-    }
+    form.reset();
 
-  });
+  } catch (error) {
+
+    message.style.color = "red";
+    message.textContent =
+      "Something went wrong. Please try again.";
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "Book My Ticket →";
+
+  }
+
+});
 
 </script>
 
